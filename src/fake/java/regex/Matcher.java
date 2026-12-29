@@ -44,4 +44,8 @@ public class Matcher implements MatchResult {
         return Integer.MAX_VALUE;
     }
 
+    private Matcher() {
+        //
+    }
+
 }
