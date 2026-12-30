@@ -12,7 +12,6 @@ public class AdHocSet<E> {
 
     public boolean add(E element) {
         if (this.counter == this.max) {
-            String excMsg = "Capacity " + this.max + " had been reached";
             throw new AdHocCapacityReachedException(this.max);
         }
         this.counter++;
