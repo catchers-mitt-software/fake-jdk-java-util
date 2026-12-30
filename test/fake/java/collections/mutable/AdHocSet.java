@@ -2,12 +2,14 @@ package fake.java.collections.mutable;
 
 public class AdHocSet<E> {
 
-    // TODO: Write tests for this
+    private int counter = 0;
+
     public int size() {
-        return 0;
+        return this.counter;
     }
 
     public boolean add(E element) {
+        this.counter++;
         return false;
     }
 
