@@ -27,4 +27,28 @@ class AdHocSetTest {
         }
     }
 
+    @Test
+    void testTryingToAddPastCapacityCausesException() {
+        int capacity = 16 + (int) (System.currentTimeMillis() % 16);
+        AdHocSet<Byte> instance = new AdHocSet<>(capacity);
+        for (byte b = 0; b < capacity; b++) {
+            instance.add(b);
+        }
+        String message = "After reaching capacity " + capacity
+                + ", add to ad hoc set should cause exception";
+        Throwable t = assertThrows(AdHocCapacityReachedException.class, () -> {
+            instance.add((byte) capacity);
+            System.out.println(message
+                    + ", not allowed adding one more element");
+        }, message);
+        String excMsg = t.getMessage();
+        assert excMsg != null : "Exception message should not be null";
+        assert !excMsg.isBlank() : "Exception message should not be blank";
+        String numStr = Integer.toString(capacity);
+        String containsMsg = "Exception message should contain \"" + numStr
+                + "\"";
+        assert excMsg.contains(numStr) : containsMsg;
+        System.out.println("\"" + excMsg + "\"");
+    }
+
 }
