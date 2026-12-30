@@ -1,4 +1,4 @@
 package fake.java.collections;
 
-public class Collection {
+public abstract class Collection<E> {
 }
