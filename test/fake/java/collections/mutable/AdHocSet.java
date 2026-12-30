@@ -4,7 +4,7 @@ public class AdHocSet<E> {
 
     // TODO: Write tests for this
     public int size() {
-        return -1;
+        return 0;
     }
 
     public boolean add(E element) {
