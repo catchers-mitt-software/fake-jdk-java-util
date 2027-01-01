@@ -1,5 +1,7 @@
 package fake.java.collections.mutable;
 
+import java.time.LocalDateTime;
+
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
@@ -10,6 +12,16 @@ class AdHocSetTest {
         AdHocSet<AdHocSetTest> instance = new AdHocSet<>(10);
         String message = "Set should be empty at first";
         assertEquals(0, instance.size(), message);
+    }
+
+    @Test
+    void testContainsNoElementAtFirst() {
+        int capacity = 5;
+        AdHocSet<LocalDateTime> instance = new AdHocSet<>(capacity);
+        LocalDateTime element = LocalDateTime.now();
+        boolean opResult = instance.contains(element);
+        String msg = "Empty set should not contain " + element;
+        assert !opResult : msg;
     }
 
     @Test
