@@ -10,6 +10,7 @@ public class AdHocSet<E> {
         return this.counter;
     }
 
+    // TODO: Write tests for this
     public boolean add(E element) {
         if (this.counter == this.max) {
             throw new AdHocCapacityReachedException(this.max);
