@@ -21,7 +21,7 @@ public class AdHocSet<E> {
 
     // TODO: Write tests for this
     public boolean contains(E element) {
-        return true;
+        return false;
     }
 
     public AdHocSet(int capacity) {
