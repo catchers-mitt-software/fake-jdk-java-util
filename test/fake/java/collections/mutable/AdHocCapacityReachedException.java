@@ -10,6 +10,14 @@ package fake.java.collections.mutable;
  */
 public class AdHocCapacityReachedException extends RuntimeException {
 
+    /**
+     * Sole constructor.
+     * @param capacity The capacity the ad hoc collection was initialized for.
+     *                 This quantity will be included in the exception message.
+     *                 For example, 16. Unlikely to be a negative integer, since
+     *                 that's likelier to trip up a negative array size
+     *                 exception instead.
+     */
     public AdHocCapacityReachedException(int capacity) {
         super("Ad hoc collection was only designated for capacity " + capacity);
     }
