@@ -19,6 +19,11 @@ public class AdHocSet<E> {
         return false;
     }
 
+    // TODO: Write tests for this
+    public boolean contains(E element) {
+        return true;
+    }
+
     public AdHocSet(int capacity) {
         this.max = capacity;
     }
